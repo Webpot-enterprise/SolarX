@@ -1,0 +1,21 @@
+{
+  "name": "SolarFi Fintech Platform",
+  "short_name": "SolarFi",
+  "description": "Invest in corporate solar infrastructure.",
+  "start_url": "/dashboard.html",
+  "display": "standalone",
+  "background_color": "#090e17",
+  "theme_color": "#34d399",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192/34d399/090e17?text=SFi",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512/34d399/090e17?text=SFi",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+/* ===================================
+   SolarFi Design System — Custom CSS
+   Dark Glassmorphism + Light Mode Overrides + Interactivity
+   =================================== */
+
+:root {
+  --surface-bg: #090e17;
+  --surface-light: rgba(255, 255, 255, 0.04);
+  --surface-lighter: rgba(255, 255, 255, 0.08);
+  --accent-brand: #34d399;
+  --accent-brand-40: rgba(52, 211, 153, 0.4);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-15: rgba(255, 255, 255, 0.15);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --chart-grid: rgba(255,255,255,0.05);
+}
+
+/* Light Theme Variables */
+body.light-mode {
+  --surface-bg: #f8fafc;
+  --surface-light: rgba(255, 255, 255, 0.8);
+  --surface-lighter: rgba(255, 255, 255, 1);
+  --white-10: rgba(0, 0, 0, 0.08);
+  --white-15: rgba(0, 0, 0, 0.12);
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --chart-grid: rgba(0,0,0,0.05);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-bg);
+  color: var(--text-main);
+}
+
+/* Theme Transitions */
+.theme-transition {
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+body.light-mode .theme-text-strong { color: #0f172a !important; }
+body.light-mode .theme-text { color: #334155 !important; }
+body.light-mode .theme-text-muted { color: #64748b !important; }
+body.light-mode .bg-slate-900\/50 { background-color: #f1f5f9; }
+body.light-mode .sidebar-glass { background-color: rgba(248, 250, 252, 0.6); }
+body.light-mode .theme-table-header { background-color: rgba(0,0,0,0.03); color: #475569; }
+
+/* WEBKIT SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+body.light-mode ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+/* GLOBAL NOISE TEXTURE */
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" /></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="1"/></svg>');
+  background-repeat: repeat; background-attachment: fixed;
+  opacity: 0.03; pointer-events: none; z-index: 1; mix-blend-mode: overlay;
+}
+body.light-mode::before { opacity: 0.015; mix-blend-mode: multiply; }
+
+/* ADVANCED GLASSMORPHISM */
+.glass-nav {
+  background: rgba(9, 14, 23, 0.4);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--white-10);
+}
+body.light-mode .glass-nav { background: rgba(255, 255, 255, 0.6); }
+
+.glass-card {
+  background: linear-gradient(135deg, var(--surface-light), rgba(255, 255, 255, 0.01));
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--white-10);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 32px rgba(0, 0, 0, 0.12);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+body.light-mode .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.glass-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  pointer-events: none;
+}
+body.light-mode .glass-card::before { display: none; }
+
+/* DRAG & DROP UTILITIES */
+.drag-handle { cursor: grab; opacity: 0.5; transition: opacity 0.2s; }
+.drag-handle:hover { opacity: 1; }
+.sortable-ghost { opacity: 0.4; background: var(--white-10); }
+
+/* TOAST NOTIFICATIONS */
+.toast-enter { transform: translateX(100%); opacity: 0; }
+.toast-enter-active { transform: translateX(0); opacity: 1; transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.toast-leave { transform: translateX(100%); opacity: 0; transition: all 0.3s ease-in; }
+
+/* MAGNETIC UTILITY */
+.magnetic-btn { will-change: transform; display: inline-block; cursor: pointer; transition: all 0.3s ease; }
+.magnetic-btn:active { transform: scale(0.98); }
+
+/* REAL-TIME PULSE */
+.pulse-text { animation: textPulse 0.5s ease-out; }
+@keyframes textPulse { 0% { color: var(--accent-brand); transform: scale(1.02); } 100% { color: inherit; transform: scale(1); } }

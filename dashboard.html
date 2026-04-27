@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarFi | Dashboard</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#34d399">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192/34d399/090e17?text=SFi">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: { colors: { brand: { light: '#34d399', DEFAULT: '#059669', dark: '#064e3b' }, surface: '#090e17' }, fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] } }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+</head>
+<body class="bg-surface text-slate-100 font-sans antialiased flex h-screen overflow-hidden transition-colors duration-500 theme-transition">
+
+    <aside class="w-64 border-r border-white/5 bg-surface/50 flex flex-col hidden md:flex sidebar-glass">
+        <div class="p-6">
+            <a href="index.html" class="text-2xl font-display font-bold tracking-tighter text-brand-light">SolarFi</a>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-8">
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 bg-brand/10 text-brand-light rounded-xl font-medium">
+                <span>📊</span> <span>Overview</span>
+            </a>
+            <a href="projects.html" class="flex items-center space-x-3 px-4 py-3 hover:bg-white/5 text-slate-400 hover:text-slate-200 rounded-xl font-medium transition theme-text">
+                <span>🛒</span> <span>Marketplace</span>
+            </a>
+            <a href="#" onclick="openSimulator()" class="flex items-center space-x-3 px-4 py-3 hover:bg-white/5 text-slate-400 hover:text-slate-200 rounded-xl font-medium transition theme-text">
+                <span>🧪</span> <span>Simulator</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 hover:bg-white/5 text-slate-400 hover:text-slate-200 rounded-xl font-medium transition theme-text">
+                <span>⚙️</span> <span>Settings</span>
+            </a>
+        </nav>
+        <div class="p-6 border-t border-white/5">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-emerald-300"></div>
+                <div>
+                    <p class="text-sm font-semibold theme-text-strong">Alex Investor</p>
+                    <p class="text-xs text-slate-500 theme-text-muted">Premium Tier</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto bg-slate-900/50 p-6 md:p-10 main-area">
+        <header class="flex justify-between items-center mb-10 gs-reveal">
+            <div>
+                <h1 class="text-3xl font-display font-bold theme-text-strong">Dashboard</h1>
+                <p class="text-slate-400 text-sm mt-1 theme-text-muted">Welcome back. Your portfolio is actively generating yields.</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                    <span id="theme-icon">☀️</span>
+                </button>
+                <button class="magnetic-btn bg-brand hover:bg-brand-light text-white px-5 py-2 rounded-xl text-sm font-semibold transition-all shadow-[0_0_15px_rgba(52,211,153,0.3)]">Deposit Funds</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 gs-reveal">
+            <div class="glass-card p-6 rounded-2xl border border-white/5 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4"><span class="flex h-3 w-3"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-light opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-brand"></span></span></div>
+                <p class="text-slate-400 text-sm font-medium mb-1 theme-text-muted">Total Portfolio Value</p>
+                <h2 class="text-3xl font-display font-bold text-white mb-2 theme-text-strong pulse-val" id="dash-portfolio">$0.00</h2>
+                <div class="flex items-center text-brand-light text-sm font-medium">
+                    <span class="mr-1">↑</span> <span id="dash-growth">+$2,450</span> (All time)
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5">
+                <p class="text-slate-400 text-sm font-medium mb-1 theme-text-muted">Active Investments</p>
+                <h2 class="text-3xl font-display font-bold text-white mb-2 theme-text-strong" id="dash-active">0</h2>
+                <p class="text-slate-500 text-sm font-medium theme-text-muted">Generating solar energy</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-white/5">
+                <p class="text-slate-400 text-sm font-medium mb-1 theme-text-muted">Total Yield Earned</p>
+                <h2 class="text-3xl font-display font-bold text-white mb-2 theme-text-strong pulse-val" id="dash-yield">$0.00</h2>
+                <p class="text-slate-500 text-sm font-medium theme-text-muted">Avg ROI: 11.4%</p>
+            </div>
+        </div>
+
+        <div class="glass-card p-6 rounded-2xl border border-white/5 mb-10 gs-reveal relative">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-semibold text-lg font-display theme-text-strong">Historical Performance</h3>
+                <span class="text-xs bg-brand/20 text-brand-light px-2 py-1 rounded border border-brand/30">Live Data Sync</span>
+            </div>
+            <div class="h-64 w-full relative">
+                <canvas id="portfolioChart"></canvas>
+            </div>
+        </div>
+
+        <div class="gs-reveal">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="font-semibold text-lg font-display theme-text-strong">Your Investments</h3>
+                <p class="text-xs text-slate-500 theme-text-muted">Drag rows to reorder portfolio priority</p>
+            </div>
+            <div class="glass-card rounded-2xl border border-white/5 overflow-hidden">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-white/5 border-b border-white/10 text-slate-400 theme-table-header">
+                        <tr>
+                            <th class="p-4 font-medium w-10"></th>
+                            <th class="p-4 font-medium">Project</th>
+                            <th class="p-4 font-medium">Invested</th>
+                            <th class="p-4 font-medium">Current Value</th>
+                            <th class="p-4 font-medium">Target ROI</th>
+                            <th class="p-4 font-medium">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-holdings" class="divide-y divide-white/5">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <div id="sim-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 transition-opacity duration-300">
+        <div class="glass-card p-8 w-full max-w-md scale-95 transform transition-transform duration-300 rounded-3xl relative">
+            <button onclick="closeSimulator()" class="absolute top-4 right-4 text-slate-400 hover:text-white theme-text-muted">✕</button>
+            <h2 class="text-2xl font-display font-bold mb-2 theme-text-strong">Investment Simulator</h2>
+            <p class="text-sm text-slate-400 mb-6 theme-text-muted">Simulate adding a new project to your portfolio.</p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2 theme-text">Investment Amount ($)</label>
+                    <input type="range" id="sim-amount" min="1000" max="50000" step="1000" value="10000" class="w-full accent-brand h-2 bg-white/10 rounded-lg appearance-none cursor-pointer">
+                    <div class="mt-2 text-right font-mono text-brand-light font-bold" id="sim-amount-val">$10,000</div>
+                </div>
+                <div class="pt-4 border-t border-white/10">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-slate-400 theme-text-muted">Est. 5-Year Return:</span>
+                        <span class="font-bold text-white theme-text-strong" id="sim-return">+$6,400</span>
+                    </div>
+                </div>
+                <button onclick="executeSimulation()" class="w-full bg-brand hover:bg-brand-light text-white font-bold py-3 rounded-xl transition shadow-lg mt-2">Execute Mock Investment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="scripts/data.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
